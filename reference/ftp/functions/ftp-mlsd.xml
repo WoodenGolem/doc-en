@@ -11,6 +11,7 @@
    <type class="union"><type>array</type><type>false</type></type><methodname>ftp_mlsd</methodname>
    <methodparam><type>FTP\Connection</type><parameter>ftp</parameter></methodparam>
    <methodparam><type>string</type><parameter>directory</parameter></methodparam>
+   <methodparam choice="opt"><type>bool</type><parameter>normalize_fact_names</parameter><initializer>&false;</initializer></methodparam>
   </methodsynopsis>
  </refsect1>
  <refsect1 role="parameters">
@@ -31,6 +32,17 @@
       </para>
      </listitem>
     </varlistentry>
+    <varlistentry>
+     <term><parameter>normalize_fact_names</parameter></term>
+     <listitem>
+      <para>
+       If &true;, ASCII letters in the names of facts returned by the FTP
+       server are converted to lowercase before being used as array keys.
+       File names and fact values are not changed. The default of &false;
+       preserves the original casing of fact names.
+      </para>
+     </listitem>
+    </varlistentry>
    </variablelist>
   </para>
  </refsect1>
@@ -39,6 +51,14 @@
   <para>
    Returns an array of arrays with file infos from the specified directory on success or
    &false; on error.
+  </para>
+  <para>
+   Each entry contains a <literal>name</literal> key for the file name.
+   When <parameter>normalize_fact_names</parameter> is &true;, a
+   server-supplied <literal>Name</literal> or <literal>name</literal> fact
+   cannot overwrite this key and is ignored. If multiple fact names become
+   identical after normalization, the value of the last fact is used.
+   Non-ASCII bytes in fact names are not changed.
   </para>
  </refsect1>
 
@@ -54,6 +74,12 @@
     </thead>
     <tbody>
      &ftp.changelog.ftp-param;
+     <row>
+      <entry>8.7.0</entry>
+      <entry>
+       The <parameter>normalize_fact_names</parameter> parameter was added.
+      </entry>
+     </row>
     </tbody>
    </tgroup>
   </informaltable>
